@@ -57,26 +57,37 @@ import java.util.stream.Collectors;
 public class GuideAgent extends Agent {
     // Definition of the variables that will contains the BDI informations for this agent
     // public static final int ROOMS = 3;
-    public static final int NUM_PAINTINGS = 15;
+    public static final int NUM_PAINTINGS = 25;
     public static final Integer MAX_TIME_VISIT = 600000; // 10 minutes
 
     // Definition of the list of paintings in the museum
     public static final Paintings[] PAINTINGS_LIST = {
-        new Paintings(1, "Starry Night", "Post-Impressionism"),
-        new Paintings(2, "Mona Lisa", "Renaissance"),
-        new Paintings(3, "The Persistence of Memory", "Surrealism"),
-        new Paintings(4, "The Scream", "Expressionism"),
-        new Paintings(5, "Girl with a Pearl Earring", "Renaissance"),
-        new Paintings(6, "Guernica", "Surrealism"),
-        new Paintings(7, "The Night Watch", "Renaissance"),
-        new Paintings(8, "The Kiss", "Post-Impressionism"),
-        new Paintings(9, "American Gothic", "Post-Impressionism"),
-        new Paintings(10, "Water Lilies", "Post-Impressionism"),
-        new Paintings(11, "Impression, Sunrise", "Post-Impressionism"),
-        new Paintings(12, "The Last Supper", "Renaissance"),
-        new Paintings(13, "The Birth of Venus", "Renaissance"),
-        new Paintings(14, "The Dream", "Surrealism"),
-        new Paintings(15, "The Elephants", "Surrealism")
+        new Paintings(1, "Starry Night", "Vincent van Gogh", "Post-Impressionism"),
+        new Paintings(2, "Mona Lisa", "Leonardo da Vinci", "Renaissance"),
+        new Paintings(3, "The Persistence of Memory", "Salvador Dalí", "Surrealism"),
+        new Paintings(4, "The Scream", "Edvard Munch", "Expressionism"),
+        new Paintings(5, "Girl with a Pearl Earring", "Johannes Vermeer", "Baroque"),
+        new Paintings(6, "Guernica", "Pablo Picasso", "Cubism"),
+        new Paintings(7, "The Night Watch", "Rembrandt", "Baroque"),
+        new Paintings(8, "The Kiss", "Gustav Klimt", "Symbolism"),
+        new Paintings(9, "American Gothic", "Grant Wood", "Regionalism"),
+        new Paintings(10, "Water Lilies", "Claude Monet", "Impressionism"),
+        new Paintings(11, "Impression, Sunrise", "Claude Monet", "Impressionism"),
+        new Paintings(12, "The Last Supper", "Leonardo da Vinci", "Religious Art"),
+        new Paintings(13, "The Birth of Venus", "Sandro Botticelli", "Renaissance"),
+        new Paintings(14, "The Dream", "Henri Rousseau", "Naïve Art"),
+        new Paintings(15, "The Elephants", "Salvador Dalí", "Surrealism"),
+        // More paintings from the same author but with different domains
+        new Paintings(16, "Self-Portrait", "Vincent van Gogh", "Portrait"),
+        new Paintings(17, "Irises", "Vincent van Gogh", "Post-Impressionism"),
+        new Paintings(18, "The Old Guitarist", "Pablo Picasso", "Blue Period"),
+        new Paintings(19, "Les Demoiselles d'Avignon", "Pablo Picasso", "Cubism"),
+        new Paintings(20, "Woman with a Parasol", "Claude Monet", "Impressionism"),
+        new Paintings(21, "The Red Vineyard", "Vincent van Gogh", "Post-Impressionism"),
+        new Paintings(22, "The Weeping Woman", "Pablo Picasso", "Surrealism"),
+        new Paintings(23, "The Sacrament of the Last Supper", "Salvador Dalí", "Religious Art"),
+        new Paintings(24, "The Madonna of the Carnation", "Leonardo da Vinci", "Religious Art"),
+        new Paintings(25, "Portrait of Adele Bloch-Bauer I", "Gustav Klimt", "Symbolism")
     };
     Map<String, Long> countByDomain = Arrays.stream(PAINTINGS_LIST)
     .collect(Collectors.groupingBy(Paintings::getDomain, Collectors.counting()));
